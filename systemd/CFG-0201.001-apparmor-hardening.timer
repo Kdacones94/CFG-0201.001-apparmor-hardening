@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer for CFG-0201.001-apparmor-hardening
+
+[Timer]
+OnCalendar=*-*-* 00/6:00:00
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,23 @@
+{
+  "id": "CFG-0201.001",
+  "name": "apparmor-hardening",
+  "submodule_dir": "submodules/CFG-0201.001-apparmor-hardening",
+  "repository": "https://github.com/Kdacones94/CFG-0201.001-apparmor-hardening.git",
+  "superproject": "https://github.com/Kdacones94/Debian-Systemd-Example-Services.git",
+  "category": "Boot & Init (systemd)",
+  "action": "Configure",
+  "subsystem": "02",
+  "task": "01",
+  "variant": "001",
+  "dependencies": [
+    "apparmor",
+    "apparmor-utils",
+    "auditd",
+    "systemd",
+    "coreutils",
+    "grep"
+  ],
+  "os": "Debian 13 (Trixie)",
+  "version": "1.0.0",
+  "safe_dry_run": true
+}
