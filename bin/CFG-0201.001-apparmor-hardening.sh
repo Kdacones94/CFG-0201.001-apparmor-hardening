@@ -7,12 +7,13 @@
 # Description: Idempotently verifies AppArmor status, enforces target profiles, and audits kernel denial logs.
 # Safe-DryRun: Yes (--dry-run supported)
 
-set -euo pipefail
+set -Eeuo pipefail
 IFS=$'\n\t'
 
 # --- Readonly Variables ---
 readonly SCRIPT_ID="CFG-0201.001"
 readonly ENV_FILE="/etc/default/CFG-0201.001-apparmor-hardening"
+# shellcheck disable=SC2034 # Metadata constant retained for package inventory
 readonly REQUIRED_PACKAGES=(apparmor apparmor-utils auditd systemd coreutils grep)
 
 # --- Global Variables ---
@@ -86,7 +87,11 @@ main() {
     log_msg "INFO" "Starting ${SCRIPT_ID} (DRY_RUN=${DRY_RUN})."
     for p in ${TARGET_PROFILES:-usr.sbin.nginx}; do
         if aa-status 2>/dev/null | grep -q "complain mode.*${p}"; then
-            [[ "${DRY_RUN}" == "true" ]] && log_msg "INFO" "[DRY-RUN] Would enforce ${p}" || aa-enforce "/etc/apparmor.d/${p}"
+            if [[ "${DRY_RUN}" == "true" ]]; then
+                log_msg "INFO" "[DRY-RUN] Would enforce ${p}"
+            else
+                aa-enforce "/etc/apparmor.d/${p}"
+            fi
         fi
     done
 }
